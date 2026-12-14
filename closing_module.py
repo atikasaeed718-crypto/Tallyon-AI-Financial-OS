@@ -126,7 +126,9 @@ def generate_post_closing_pdf(company_name, curr, rows, tot_dr, tot_cr):
     pdf.set_x(132)
     pdf.cell(64, 5, "Approved By (Owner / Auditor)", ln=True, align="R")
 
-    return bytes(pdf.output())
+   raw = pdf.output(dest="S")
+return raw.encode("latin-1") if isinstance(raw, str) else bytes(raw)
+
 
     pdf.set_font("Arial", "I", 9)
     status = "BALANCED" if round(tot_dr, 2) == round(tot_cr, 2) else "UNBALANCED - PENDING CLOSING"
