@@ -133,7 +133,9 @@ def build_pdf(title, company, lines):
     pdf.set_x(134)
     pdf.cell(62, 5, "Verified By (Owner / Auditor)", ln=True, align="R")
 
-    return bytes(pdf.output())
+       raw = pdf.output(dest="S")
+    return raw.encode("latin-1") if isinstance(raw, str) else bytes(raw)
+
 
 if "logged_in" not in st.session_state:
     st.session_state.logged_in = False
