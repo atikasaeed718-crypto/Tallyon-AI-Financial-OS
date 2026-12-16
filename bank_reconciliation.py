@@ -1,6 +1,14 @@
 import sqlite3
 from google import genai
-from config import API_KEY
+import os
+try:
+    API_KEY = st.secrets["API_KEY"]
+except Exception:
+    try:
+        from config import API_KEY
+    except Exception:
+        API_KEY = os.getenv("API_KEY", "")
+
 
 client = genai.Client(api_key=API_KEY)
 
