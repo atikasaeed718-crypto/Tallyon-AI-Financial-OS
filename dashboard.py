@@ -20,6 +20,8 @@ from auth_ui import render_login_and_password_portal
 
 st.set_page_config(page_title="Tallyon - AI Financial Operating System", layout="wide")
 apply_enterprise_theme()
+_orig_df = st.dataframe
+st.dataframe = lambda *a, **kw: (_orig_df(*a, **kw), None)[1]
 
 try:
     API_KEY = st.secrets["API_KEY"]
